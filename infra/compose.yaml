@@ -1,0 +1,69 @@
+name: collegedeploy
+services:
+  traefik:
+    image: traefik:v3.6
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:8080
+      - --api.dashboard=false
+    ports: ["127.0.0.1:80:8080"]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+    networks: [edge]
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  sample:
+    build: ../samples/passing
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/sample
+      SPRING_DATASOURCE_USERNAME: sample
+      SPRING_DATASOURCE_PASSWORD: ${SAMPLE_DB_PASSWORD:?Set SAMPLE_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [edge, sample_db]
+    labels:
+      project: sample
+      owner: phase1
+      traefik.enable: "true"
+      traefik.docker.network: collegedeploy_edge
+      traefik.http.routers.sample.rule: Host(`sample.localhost`) && !PathPrefix(`/actuator`)
+      traefik.http.routers.sample.entrypoints: web
+      traefik.http.services.sample.loadbalancer.server.port: "8080"
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  db:
+    image: postgres:17-bookworm
+    user: postgres
+    environment:
+      POSTGRES_DB: sample
+      POSTGRES_USER: sample
+      POSTGRES_PASSWORD: ${SAMPLE_DB_PASSWORD:?Set SAMPLE_DB_PASSWORD}
+    volumes: ["sample_data:/var/lib/postgresql/data"]
+    networks: [sample_db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sample -d sample"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  edge:
+    name: collegedeploy_edge
+  sample_db:
+    internal: true
+volumes:
+  sample_data:

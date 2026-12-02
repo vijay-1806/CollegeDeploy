@@ -1,0 +1,7 @@
+{
+  "name": "collegedeploy-api",
+  "private": true,
+  "type": "module",
+  "scripts": {"start": "node server.mjs", "test": "node --test"},
+  "dependencies": {"fastify": "^5.0.0", "pg": "^8.0.0", "bullmq": "^5.0.0"}
+}

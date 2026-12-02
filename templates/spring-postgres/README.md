@@ -1,0 +1,1 @@
+Maven, Java 21; use the passing sample layout and environment-based datasource settings. Metadata uses the JSON subset of YAML to avoid another parser dependency. Phase 2 deploys prebuilt images only; source build sandbox and scanning are required before untrusted onboarding.

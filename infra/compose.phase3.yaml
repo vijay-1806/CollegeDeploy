@@ -1,0 +1,25 @@
+name: collegedeploy-api
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: collegedeploy
+      POSTGRES_USER: collegedeploy
+      POSTGRES_PASSWORD: ${CD_API_DB_PASSWORD:?Set CD_API_DB_PASSWORD}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["api_db:/var/lib/postgresql/data"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "collegedeploy", "-d", "collegedeploy"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:6380:6379"]
+    volumes: ["api_queue:/data"]
+    mem_limit: 128m
+volumes:
+  api_db:
+  api_queue:

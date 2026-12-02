@@ -1,0 +1,59 @@
+
+Report Summary
+
+┌──────────────────────────────────────────────────┬────────┬─────────────────┐
+│                      Target                      │  Type  │ Vulnerabilities │
+├──────────────────────────────────────────────────┼────────┼─────────────────┤
+│ collegedeploy-local:scan-diagnose (ubuntu 22.04) │ ubuntu │        0        │
+├──────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/app.jar                                      │  jar   │        9        │
+└──────────────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Java (jar)
+==========
+Total: 9 (CRITICAL: 9)
+
+┌─────────────────────────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────────────────┬──────────────────────────────────────────────────────────────┐
+│                       Library                       │ Vulnerability  │ Severity │ Status │ Installed Version │       Fixed Version       │                            Title                             │
+├─────────────────────────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.tomcat.embed:tomcat-embed-core (app.jar) │ CVE-2026-41293 │ CRITICAL │ fixed  │ 10.1.48           │ 9.0.118, 10.1.55, 11.0.22 │ tomcat-coyote: Apache Tomcat: HTTP/2 request headers not     │
+│                                                     │                │          │        │                   │                           │ validated                                                    │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-41293                   │
+│                                                     ├────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-43512 │          │        │                   │                           │ tomcat-coyote: Apache Tomcat: Authentication bypass via      │
+│                                                     │                │          │        │                   │                           │ digest authentication                                        │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-43512                   │
+│                                                     ├────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-43515 │          │        │                   │                           │ tomcat-coyote: tomcat: Improper Authorization allows         │
+│                                                     │                │          │        │                   │                           │ security bypass                                              │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-43515                   │
+│                                                     ├────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-55276 │          │        │                   │ 11.0.23, 10.1.56, 9.0.119 │ tomcat: Apache Tomcat: Misleading security logs due to       │
+│                                                     │                │          │        │                   │                           │ incorrect control flow                                       │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-55276                   │
+│                                                     ├────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-65182 │          │        │                   │ 11.0.25, 10.1.58, 9.0.121 │ tomcat: Apache Tomcat: Security constraint bypass due to     │
+│                                                     │                │          │        │                   │                           │ improper access control                                      │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-65182                   │
+│                                                     ├────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-65905 │          │        │                   │                           │ tomcat: Apache Tomcat: Authentication bypass via limited     │
+│                                                     │                │          │        │                   │                           │ replay attack in DIGEST authenticator...                     │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-65905                   │
+│                                                     ├────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-68525 │          │        │                   │                           │ tomcat: Apache Tomcat: Unauthorized resource access via FORM │
+│                                                     │                │          │        │                   │                           │ authentication bypass                                        │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-68525                   │
+├─────────────────────────────────────────────────────┼────────────────┤          │        ├───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-webmvc (app.jar)         │ CVE-2026-47884 │          │        │ 6.2.12            │ 7.0.9                     │ org.springframework/spring-webmvc: Spring Framework: Remote  │
+│                                                     │                │          │        │                   │                           │ Code Execution via improper path limitation in XsltView...   │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-47884                   │
+│                                                     ├────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                     │ CVE-2026-47890 │          │        │                   │                           │ org.springframework/spring-webmvc:                           │
+│                                                     │                │          │        │                   │                           │ org.springframework/spring-webflux: Spring Framework: Stream │
+│                                                     │                │          │        │                   │                           │ corruption in Server-Sent Events (SSE) with view...          │
+│                                                     │                │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-47890                   │
+└─────────────────────────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────────────────┴──────────────────────────────────────────────────────────────┘
